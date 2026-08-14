@@ -1,0 +1,5902 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
+
+<meta name="theme-color" content="#090c10">
+
+<meta http-equiv="Content-Security-Policy"
+      content="
+      default-src 'self' data: blob:;
+      script-src 'self' 'unsafe-inline';
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' data: blob:;
+      connect-src 'none';
+      object-src 'none';
+      base-uri 'none';
+      form-action 'none';
+      ">
+
+<title>NYORE.IA V4</title>
+
+<style>
+
+/* ============================================================
+   NYORE V4
+   CORE VISUAL
+============================================================ */
+
+:root{
+    --bg:#070a0f;
+    --bg2:#0c121b;
+    --bg3:#111a27;
+    --card:#172234;
+    --card2:#1b2940;
+
+    --border:#263853;
+    --border2:#304665;
+
+    --cyan:#00d9ff;
+    --blue:#087ff5;
+    --green:#18d879;
+    --yellow:#ffc857;
+    --red:#ff526b;
+    --purple:#9b7cff;
+
+    --text:#f4f7fb;
+    --muted:#8b9ab0;
+
+    --radius:15px;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+
+    font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    height:100dvh;
+
+    overflow:hidden;
+
+    background:var(--bg);
+    color:var(--text);
+}
+
+body{
+    overscroll-behavior:none;
+}
+
+button,
+input,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:0;
+}
+
+button:disabled{
+    opacity:.45;
+    pointer-events:none;
+}
+
+/* ============================================================
+   APP
+============================================================ */
+
+#app{
+    width:100%;
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+header{
+    height:58px;
+    min-height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 13px;
+
+    background:var(--bg2);
+    border-bottom:1px solid var(--border);
+
+    z-index:40;
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.icon-btn{
+    width:41px;
+    height:41px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:transparent;
+    color:var(--text);
+
+    border-radius:11px;
+
+    font-size:1.35rem;
+}
+
+.icon-btn:active{
+    background:var(--card);
+    transform:scale(.95);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    color:var(--cyan);
+
+    font-weight:900;
+    letter-spacing:.4px;
+
+    font-size:1rem;
+}
+
+.brand-brain{
+    font-size:1.45rem;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    font-size:.72rem;
+    color:var(--green);
+
+    font-weight:700;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 8px var(--green);
+}
+
+/* ============================================================
+   MAIN / VIEWS
+============================================================ */
+
+main{
+    flex:1;
+    min-height:0;
+
+    position:relative;
+}
+
+.view{
+    position:absolute;
+    inset:0;
+
+    display:none;
+
+    flex-direction:column;
+
+    min-height:0;
+
+    overflow:hidden;
+}
+
+.view.active{
+    display:flex;
+}
+
+/* ============================================================
+   OVERLAY
+============================================================ */
+
+#overlay{
+    position:absolute;
+    inset:0;
+
+    display:none;
+
+    background:rgba(0,0,0,.67);
+
+    z-index:80;
+}
+
+#overlay.active{
+    display:block;
+}
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+#sidebar{
+    position:absolute;
+
+    left:-305px;
+    top:0;
+    bottom:0;
+
+    width:290px;
+
+    padding:15px;
+
+    background:var(--bg2);
+
+    border-right:1px solid var(--border);
+
+    z-index:100;
+
+    transition:left .23s ease;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:13px;
+
+    box-shadow:
+        8px 0 30px rgba(0,0,0,.45);
+}
+
+#sidebar.open{
+    left:0;
+}
+
+.side-brand{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding-bottom:14px;
+
+    color:var(--cyan);
+
+    font-weight:900;
+
+    border-bottom:1px solid var(--border);
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.nav-btn{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:12px;
+
+    background:transparent;
+
+    color:var(--muted);
+
+    border-radius:10px;
+
+    text-align:left;
+}
+
+.nav-btn.active,
+.nav-btn:hover{
+    background:var(--card);
+
+    color:var(--cyan);
+}
+
+.history{
+    flex:1;
+    min-height:0;
+
+    overflow-y:auto;
+}
+
+.history-title{
+    margin-bottom:8px;
+
+    color:var(--muted);
+
+    font-size:.7rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+}
+
+.history-item{
+    padding:9px;
+
+    margin-bottom:6px;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    color:var(--text);
+
+    font-size:.8rem;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.new-chat{
+    color:var(--blue)!important;
+}
+
+/* ============================================================
+   CHAT
+============================================================ */
+
+#view-chat{
+    background:var(--bg);
+}
+
+#messages{
+    flex:1;
+    min-height:0;
+
+    overflow-y:auto;
+
+    padding:15px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:11px;
+
+    overscroll-behavior:contain;
+}
+
+.message{
+    max-width:89%;
+
+    padding:12px 14px;
+
+    border-radius:15px;
+
+    font-size:.93rem;
+
+    line-height:1.52;
+
+    white-space:pre-wrap;
+
+    overflow-wrap:anywhere;
+
+    animation:messageIn .16s ease;
+}
+
+@keyframes messageIn{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.message.user{
+    align-self:flex-end;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087ff5,
+            #075cc8
+        );
+
+    border-bottom-right-radius:4px;
+}
+
+.message.bot{
+    align-self:flex-start;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-bottom-left-radius:4px;
+}
+
+.message.system{
+    align-self:center;
+
+    max-width:92%;
+
+    color:var(--muted);
+
+    font-size:.76rem;
+
+    background:transparent;
+
+    text-align:center;
+}
+
+.message.learning{
+    border-left:3px solid var(--purple);
+}
+
+.message.warning{
+    border-left:3px solid var(--yellow);
+}
+
+.message.error{
+    border-left:3px solid var(--red);
+}
+
+/* ============================================================
+   TYPING
+============================================================ */
+
+.typing{
+    display:flex;
+    align-items:center;
+    gap:4px;
+
+    height:18px;
+}
+
+.typing span{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:var(--cyan);
+
+    animation:typing 1s infinite;
+}
+
+.typing span:nth-child(2){
+    animation-delay:.15s;
+}
+
+.typing span:nth-child(3){
+    animation-delay:.3s;
+}
+
+@keyframes typing{
+    0%,100%{
+        opacity:.25;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+/* ============================================================
+   INPUT
+============================================================ */
+
+.input-area{
+    padding:8px;
+
+    display:flex;
+    align-items:flex-end;
+
+    gap:7px;
+
+    background:var(--bg2);
+
+    border-top:1px solid var(--border);
+
+    z-index:20;
+}
+
+.input-wrap{
+    flex:1;
+    min-width:0;
+
+    display:flex;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    overflow:hidden;
+}
+
+#chatInput{
+    width:100%;
+
+    min-height:45px;
+    max-height:130px;
+
+    padding:11px 13px;
+
+    resize:none;
+
+    outline:none;
+
+    border:0;
+
+    background:transparent;
+
+    color:var(--text);
+
+    line-height:1.4;
+}
+
+#chatInput::placeholder{
+    color:#68788d;
+}
+
+.round-btn{
+    width:44px;
+    height:44px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    color:var(--cyan);
+
+    font-size:1.05rem;
+}
+
+.round-btn:active{
+    transform:scale(.93);
+}
+
+#sendBtn{
+    background:var(--blue);
+
+    border-color:transparent;
+
+    color:white;
+
+    font-size:1.15rem;
+}
+
+/* ============================================================
+   GENERIC PAGE
+============================================================ */
+
+.page{
+    flex:1;
+
+    min-height:0;
+
+    overflow-y:auto;
+
+    padding:16px;
+}
+
+.page-title{
+    font-size:1.35rem;
+
+    font-weight:900;
+
+    margin-bottom:5px;
+}
+
+.page-subtitle{
+    color:var(--muted);
+
+    font-size:.84rem;
+
+    line-height:1.45;
+
+    margin-bottom:17px;
+}
+
+/* ============================================================
+   ACADEMY
+============================================================ */
+
+.module-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:10px;
+}
+
+.module{
+    min-height:125px;
+
+    padding:13px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    text-align:left;
+
+    color:var(--text);
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    transition:.12s;
+}
+
+.module:active{
+    transform:scale(.97);
+}
+
+.module-icon{
+    width:40px;
+    height:40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:11px;
+
+    background:var(--card);
+
+    color:var(--cyan);
+
+    font-size:1.2rem;
+}
+
+.module strong{
+    display:block;
+
+    margin-top:9px;
+
+    font-size:.88rem;
+}
+
+.module small{
+    display:block;
+
+    margin-top:4px;
+
+    color:var(--muted);
+
+    font-size:.72rem;
+}
+
+/* ============================================================
+   ACADEMY DETAIL
+============================================================ */
+
+#academyDetail{
+    display:none;
+
+    flex-direction:column;
+
+    min-height:0;
+
+    overflow-y:auto;
+
+    padding:16px;
+}
+
+.back-btn{
+    align-self:flex-start;
+
+    margin-bottom:14px;
+
+    background:transparent;
+
+    color:var(--cyan);
+
+    padding:5px 0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+}
+
+.lesson-box{
+    padding:14px;
+
+    margin-bottom:11px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+}
+
+.lesson-box h3{
+    margin-bottom:7px;
+
+    font-size:1rem;
+}
+
+.lesson-box p{
+    color:var(--muted);
+
+    font-size:.84rem;
+
+    line-height:1.5;
+}
+
+.lesson-example{
+    margin-top:11px;
+
+    padding:11px;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    font-size:.8rem;
+
+    white-space:pre-wrap;
+}
+
+.lesson-action{
+    width:100%;
+
+    margin-top:11px;
+
+    padding:11px;
+
+    border-radius:10px;
+
+    background:var(--blue);
+
+    color:white;
+}
+
+/* ============================================================
+   MEMORY
+============================================================ */
+
+.memory-tools{
+    display:flex;
+
+    gap:7px;
+
+    margin-bottom:12px;
+}
+
+.small-input{
+    flex:1;
+
+    min-width:0;
+
+    padding:10px;
+
+    border-radius:9px;
+
+    border:1px solid var(--border);
+
+    outline:none;
+
+    background:var(--bg);
+
+    color:var(--text);
+}
+
+.small-btn{
+    padding:10px 12px;
+
+    border-radius:9px;
+
+    background:var(--card);
+
+    color:var(--cyan);
+
+    border:1px solid var(--border);
+}
+
+.memory-card{
+    padding:13px;
+
+    margin-bottom:9px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:13px;
+}
+
+.memory-type{
+    color:var(--cyan);
+
+    font-size:.68rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:.8px;
+
+    margin-bottom:5px;
+}
+
+.memory-content{
+    font-size:.85rem;
+
+    line-height:1.45;
+
+    white-space:pre-wrap;
+
+    overflow-wrap:anywhere;
+}
+
+.memory-meta{
+    margin-top:7px;
+
+    color:var(--muted);
+
+    font-size:.7rem;
+}
+
+/* ============================================================
+   CALCULATOR
+   IMPORTANT:
+   A calculadora NÃO fica visível por padrão.
+============================================================ */
+
+#view-calculator{
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:15px;
+
+    overflow:auto;
+}
+
+#view-calculator.active{
+    display:flex;
+}
+
+.calculator{
+    width:100%;
+
+    max-width:350px;
+
+    padding:14px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.35);
+}
+
+#calcDisplay{
+    display:block;
+
+    width:100%;
+    height:58px;
+
+    margin-bottom:11px;
+
+    padding:9px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    outline:none;
+
+    background:var(--bg);
+
+    color:var(--cyan);
+
+    text-align:right;
+
+    font-size:1.4rem;
+}
+
+.calc-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:7px;
+}
+
+.calc-btn{
+    height:53px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:var(--card);
+
+    color:var(--text);
+
+    font-size:1rem;
+}
+
+.calc-btn.op{
+    color:var(--cyan);
+}
+
+.calc-btn.equal{
+    background:var(--blue);
+
+    color:white;
+
+    border-color:transparent;
+}
+
+.calc-btn:active{
+    transform:scale(.95);
+}
+
+/* ============================================================
+   BRAIN PANEL
+============================================================ */
+
+.brain-stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:9px;
+
+    margin-bottom:14px;
+}
+
+.stat{
+    padding:13px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:13px;
+}
+
+.stat-label{
+    color:var(--muted);
+
+    font-size:.7rem;
+}
+
+.stat-value{
+    margin-top:5px;
+
+    color:var(--cyan);
+
+    font-size:1.15rem;
+
+    font-weight:800;
+}
+
+.brain-layer{
+    padding:13px;
+
+    margin-bottom:9px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:13px;
+}
+
+.brain-layer strong{
+    display:block;
+
+    margin-bottom:6px;
+}
+
+.brain-layer span{
+    color:var(--muted);
+
+    font-size:.78rem;
+
+    line-height:1.45;
+}
+
+/* ============================================================
+   IMAGE
+============================================================ */
+
+.image-panel{
+    padding:14px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    margin-bottom:11px;
+}
+
+.image-preview{
+    width:100%;
+
+    max-height:230px;
+
+    object-fit:contain;
+
+    border-radius:10px;
+
+    background:var(--bg);
+
+    display:none;
+
+    margin-bottom:10px;
+}
+
+.image-actions{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:7px;
+}
+
+.image-btn{
+    padding:10px 12px;
+
+    border-radius:9px;
+
+    background:var(--card);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+}
+
+.image-btn.primary{
+    background:var(--blue);
+
+    color:white;
+
+    border-color:transparent;
+}
+
+.analysis-result{
+    margin-top:10px;
+
+    padding:12px;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    color:var(--muted);
+
+    font-size:.83rem;
+
+    line-height:1.5;
+
+    white-space:pre-wrap;
+}
+
+/* ============================================================
+   VIDEO LEARNING
+============================================================ */
+
+.video-input{
+    width:100%;
+
+    padding:11px;
+
+    margin-bottom:8px;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    outline:none;
+}
+
+.video-btn{
+    width:100%;
+
+    padding:11px;
+
+    background:var(--blue);
+
+    color:white;
+
+    border-radius:10px;
+}
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+#toast{
+    position:fixed;
+
+    left:50%;
+
+    bottom:78px;
+
+    transform:
+        translateX(-50%)
+        translateY(18px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    max-width:90%;
+
+    padding:10px 14px;
+
+    background:#182538;
+
+    border:1px solid var(--border2);
+
+    border-radius:10px;
+
+    color:var(--text);
+
+    font-size:.8rem;
+
+    text-align:center;
+
+    transition:.2s;
+}
+
+#toast.show{
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+/* ============================================================
+   NATIVE STATUS
+============================================================ */
+
+.native-status{
+    padding:9px 11px;
+
+    margin-bottom:11px;
+
+    background:var(--bg2);
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    color:var(--muted);
+
+    font-size:.75rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(min-width:700px){
+
+    .module-grid{
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
+    }
+
+    .message{
+        max-width:70%;
+    }
+
+    .brain-stats{
+        grid-template-columns:
+            repeat(4,1fr);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- ==========================================================
+     HEADER
+=========================================================== -->
+
+<header>
+
+    <div class="header-left">
+
+        <button
+            id="menuBtn"
+            class="icon-btn"
+            aria-label="Abrir menu">
+
+            ☰
+
+        </button>
+
+        <div class="brand">
+
+            <span class="brand-brain">🧠</span>
+
+            NYORE.IA
+
+        </div>
+
+    </div>
+
+    <div class="status">
+
+        <span
+            id="statusDot"
+            class="status-dot"></span>
+
+        <span id="statusText">
+            LOCAL
+        </span>
+
+    </div>
+
+</header>
+
+
+<!-- ==========================================================
+     OVERLAY
+=========================================================== -->
+
+<div id="overlay"></div>
+
+
+<!-- ==========================================================
+     SIDEBAR
+=========================================================== -->
+
+<aside id="sidebar">
+
+    <div class="side-brand">
+
+        🧠
+
+        Cérebro NYORE
+
+    </div>
+
+
+    <nav class="nav">
+
+        <button
+            class="nav-btn active"
+            data-view="chat">
+
+            💬
+
+            Chat
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-view="academy">
+
+            🎓
+
+            Academia
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-view="memory">
+
+            🧠
+
+            Memória
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-view="brain">
+
+            ⚙️
+
+            Cérebro
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-view="image">
+
+            🖼️
+
+            Visão
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-view="video">
+
+            🎥
+
+            Aprender vídeo
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-view="calculator">
+
+            🧮
+
+            Calculadora
+
+        </button>
+
+    </nav>
+
+
+    <div class="history">
+
+        <div class="history-title">
+            Conversas
+        </div>
+
+        <div id="historyList"></div>
+
+    </div>
+
+
+    <button
+        id="newChatBtn"
+        class="nav-btn new-chat">
+
+        ＋
+
+        Nova conversa
+
+    </button>
+
+</aside>
+
+
+<!-- ==========================================================
+     MAIN
+=========================================================== -->
+
+<main>
+
+
+<!-- ==========================================================
+     CHAT
+=========================================================== -->
+
+<section
+    id="view-chat"
+    class="view active">
+
+    <div id="messages">
+
+        <div class="message bot">
+
+Olá. Eu sou a NYORE V4. 🧠
+
+Esta versão separa memória, linguagem, contexto, aprendizagem, raciocínio e ações.
+
+Podes conversar comigo normalmente, ensinar-me, corrigir-me, enviar comandos ou utilizar as capacidades nativas do Android através do Kodular.
+
+        </div>
+
+    </div>
+
+
+    <div class="input-area">
+
+        <button
+            id="voiceBtn"
+            class="round-btn"
+            aria-label="Microfone">
+
+            🎙️
+
+        </button>
+
+
+        <div class="input-wrap">
+
+            <textarea
+                id="chatInput"
+                rows="1"
+                autocomplete="off"
+                spellcheck="true"
+                placeholder="Ensina-me ou pergunta alguma coisa..."></textarea>
+
+        </div>
+
+
+        <button
+            id="sendBtn"
+            class="round-btn"
+            aria-label="Enviar">
+
+            ➤
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     ACADEMIA
+=========================================================== -->
+
+<section
+    id="view-academy"
+    class="view">
+
+    <div
+        id="academyHome"
+        class="page">
+
+        <div class="page-title">
+            Academia da NYORE
+        </div>
+
+        <div class="page-subtitle">
+
+            Cada módulo representa um tipo diferente de aprendizagem.
+            Regras de comportamento não são misturadas automaticamente com conhecimento factual.
+
+        </div>
+
+
+        <div class="module-grid">
+
+
+            <button
+                class="module"
+                data-module="identity">
+
+                <div class="module-icon">
+                    🪪
+                </div>
+
+                <div>
+                    <strong>Identidade</strong>
+                    <small>Quem é a NYORE</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="user">
+
+                <div class="module-icon">
+                    👤
+                </div>
+
+                <div>
+                    <strong>Sobre mim</strong>
+                    <small>Informações do utilizador</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="preferences">
+
+                <div class="module-icon">
+                    ❤️
+                </div>
+
+                <div>
+                    <strong>Preferências</strong>
+                    <small>Como responder</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="personality">
+
+                <div class="module-icon">
+                    ✨
+                </div>
+
+                <div>
+                    <strong>Personalidade</strong>
+                    <small>Estilo e comportamento</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="objectives">
+
+                <div class="module-icon">
+                    🎯
+                </div>
+
+                <div>
+                    <strong>Objetivos</strong>
+                    <small>Metas da NYORE</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="knowledge">
+
+                <div class="module-icon">
+                    📚
+                </div>
+
+                <div>
+                    <strong>Conhecimento</strong>
+                    <small>Factos e conceitos</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="corrections">
+
+                <div class="module-icon">
+                    ✏️
+                </div>
+
+                <div>
+                    <strong>Correções</strong>
+                    <small>Aprender com erros</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="languages">
+
+                <div class="module-icon">
+                    🔤
+                </div>
+
+                <div>
+                    <strong>Linguagem</strong>
+                    <small>Palavras e gramática</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="angola">
+
+                <div class="module-icon">
+                    🇦🇴
+                </div>
+
+                <div>
+                    <strong>Angola</strong>
+                    <small>Conhecimento angolano</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="reasoning">
+
+                <div class="module-icon">
+                    🧩
+                </div>
+
+                <div>
+                    <strong>Raciocínio</strong>
+                    <small>Resolver problemas</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="learning">
+
+                <div class="module-icon">
+                    🧠
+                </div>
+
+                <div>
+                    <strong>Método de aprendizagem</strong>
+                    <small>Como aprender</small>
+                </div>
+
+            </button>
+
+
+            <button
+                class="module"
+                data-module="relations">
+
+                <div class="module-icon">
+                    🔗
+                </div>
+
+                <div>
+                    <strong>Relações</strong>
+                    <small>Conectar conceitos</small>
+                </div>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="academyDetail">
+
+        <button
+            id="academyBack"
+            class="back-btn">
+
+            ← Voltar
+
+        </button>
+
+        <div id="academyContent"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     MEMORY
+=========================================================== -->
+
+<section
+    id="view-memory"
+    class="view">
+
+    <div class="page">
+
+        <div class="page-title">
+            Memória
+        </div>
+
+        <div class="page-subtitle">
+
+            Memória persistente local.
+            A NYORE diferencia conhecimento, preferência, regra, correção e experiência.
+
+        </div>
+
+
+        <div class="memory-tools">
+
+            <input
+                id="memorySearch"
+                class="small-input"
+                placeholder="Pesquisar memória...">
+
+            <button
+                id="clearMemoryBtn"
+                class="small-btn">
+
+                Limpar
+
+            </button>
+
+        </div>
+
+
+        <div id="memoryList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     BRAIN
+=========================================================== -->
+
+<section
+    id="view-brain"
+    class="view">
+
+    <div class="page">
+
+        <div class="page-title">
+            Cérebro NYORE
+        </div>
+
+        <div class="page-subtitle">
+
+            Estado interno do núcleo cognitivo local.
+
+        </div>
+
+
+        <div class="native-status">
+
+            Estado nativo:
+            <strong id="nativeState">
+                aguardando Kodular
+            </strong>
+
+        </div>
+
+
+        <div class="brain-stats">
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Memórias
+                </div>
+
+                <div
+                    id="statMemory"
+                    class="stat-value">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Palavras
+                </div>
+
+                <div
+                    id="statWords"
+                    class="stat-value">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Conceitos
+                </div>
+
+                <div
+                    id="statConcepts"
+                    class="stat-value">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Conversas
+                </div>
+
+                <div
+                    id="statConversations"
+                    class="stat-value">
+                    0
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="brain-layer">
+
+            <strong>
+                Percepção
+            </strong>
+
+            <span>
+                Identifica intenção, pergunta, comando, aprendizagem e conteúdo informal antes de responder.
+            </span>
+
+        </div>
+
+
+        <div class="brain-layer">
+
+            <strong>
+                Memória
+            </strong>
+
+            <span>
+                Guarda informações estruturadas por tipo e evita tratar todas as frases como conhecimento.
+            </span>
+
+        </div>
+
+
+        <div class="brain-layer">
+
+            <strong>
+                Linguagem
+            </strong>
+
+            <span>
+                Trabalha com tokens, palavras, raízes, padrões, frases e conjugação básica.
+            </span>
+
+        </div>
+
+
+        <div class="brain-layer">
+
+            <strong>
+                Relações
+            </strong>
+
+            <span>
+                Liga conceitos relacionados para permitir recuperação por significado aproximado.
+            </span>
+
+        </div>
+
+
+        <div class="brain-layer">
+
+            <strong>
+                Raciocínio
+            </strong>
+
+            <span>
+                Combina memória, contexto, regras linguísticas e operações para formular respostas.
+            </span>
+
+        </div>
+
+
+        <div class="brain-layer">
+
+            <strong>
+                Verificação
+            </strong>
+
+            <span>
+                Quando a informação não é suficiente, a NYORE deve reconhecer a incerteza em vez de inventar factos.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     IMAGE / VISION
+=========================================================== -->
+
+<section
+    id="view-image"
+    class="view">
+
+    <div class="page">
+
+        <div class="page-title">
+            Visão da NYORE
+        </div>
+
+        <div class="page-subtitle">
+
+            Recebe uma imagem através do Kodular, extrai informação disponível e transforma-a em conhecimento estruturado.
+
+        </div>
+
+
+        <div class="image-panel">
+
+            <img
+                id="imagePreview"
+                class="image-preview"
+                alt="Imagem selecionada">
+
+
+            <div class="image-actions">
+
+                <button
+                    id="pickImageBtn"
+                    class="image-btn">
+
+                    🖼️ Galeria
+
+                </button>
+
+
+                <button
+                    id="cameraBtn"
+                    class="image-btn">
+
+                    📷 Câmara
+
+                </button>
+
+
+                <button
+                    id="analyzeImageBtn"
+                    class="image-btn primary">
+
+                    🧠 Analisar
+
+                </button>
+
+            </div>
+
+
+            <input
+                id="imageInput"
+                type="file"
+                accept="image/*"
+                hidden>
+
+
+            <div
+                id="imageResult"
+                class="analysis-result">
+
+                Nenhuma imagem analisada.
+
+            </div>
+
+        </div>
+
+
+        <div class="lesson-box">
+
+            <h3>
+                Como a análise funciona
+            </h3>
+
+            <p>
+
+                A NYORE separa texto, palavras, conceitos, estrutura e relações.
+                O OCR nativo do Kodular pode fornecer o texto reconhecido; o cérebro local organiza esse resultado.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     VIDEO
+=========================================================== -->
+
+<section
+    id="view-video"
+    class="view">
+
+    <div class="page">
+
+        <div class="page-title">
+            Aprendizagem por vídeo
+        </div>
+
+        <div class="page-subtitle">
+
+            Cola um link de vídeo. A NYORE prepara o pedido de aprendizagem.
+            Se o conteúdo/transcrição estiver realmente disponível, ele pode ser processado; caso contrário, a NYORE informa a limitação.
+
+        </div>
+
+
+        <input
+            id="videoUrl"
+            class="video-input"
+            type="url"
+            placeholder="https://...">
+
+
+        <button
+            id="learnVideoBtn"
+            class="video-btn">
+
+            🧠 Processar conteúdo do vídeo
+
+        </button>
+
+
+        <div
+            id="videoResult"
+            class="analysis-result">
+
+            Nenhum vídeo processado.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     CALCULATOR
+=========================================================== -->
+
+<section
+    id="view-calculator"
+    class="view">
+
+    <div class="calculator">
+
+        <input
+            id="calcDisplay"
+            readonly
+            aria-label="Visor da calculadora">
+
+
+        <div class="calc-grid">
+
+            <button
+                class="calc-btn"
+                data-calc="clear">
+                C
+            </button>
+
+            <button
+                class="calc-btn op"
+                data-calc="/">
+                ÷
+            </button>
+
+            <button
+                class="calc-btn op"
+                data-calc="*">
+                ×
+            </button>
+
+            <button
+                class="calc-btn op"
+                data-calc="-">
+                −
+            </button>
+
+
+            <button
+                class="calc-btn"
+                data-calc="7">
+                7
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="8">
+                8
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="9">
+                9
+            </button>
+
+            <button
+                class="calc-btn op"
+                data-calc="+">
+                +
+            </button>
+
+
+            <button
+                class="calc-btn"
+                data-calc="4">
+                4
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="5">
+                5
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="6">
+                6
+            </button>
+
+            <button
+                class="calc-btn op"
+                data-calc="(">
+                (
+            </button>
+
+
+            <button
+                class="calc-btn"
+                data-calc="1">
+                1
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="2">
+                2
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="3">
+                3
+            </button>
+
+            <button
+                class="calc-btn op"
+                data-calc=")">
+                )
+            </button>
+
+
+            <button
+                class="calc-btn"
+                data-calc="0">
+                0
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc=".">
+                .
+            </button>
+
+            <button
+                class="calc-btn"
+                data-calc="back">
+                ⌫
+            </button>
+
+            <button
+                class="calc-btn equal"
+                data-calc="=">
+                =
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<div id="toast"></div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   NYORE V4
+   CORE JAVASCRIPT
+============================================================ */
+
+(function(){
+
+"use strict";
+
+/* ============================================================
+   CONFIGURAÇÃO
+============================================================ */
+
+const CONFIG = {
+
+    version:"4.0",
+
+    storageKey:"NYORE_V4_MEMORY",
+
+    historyKey:"NYORE_V4_HISTORY",
+
+    settingsKey:"NYORE_V4_SETTINGS",
+
+    maxMemory:1500,
+
+    maxHistory:100,
+
+    maxContext:20,
+
+    maxMessageLength:6000,
+
+    processingDelay:120,
+
+    speechEnabled:true
+
+};
+
+
+/* ============================================================
+   ESTADO
+============================================================ */
+
+const state = {
+
+    busy:false,
+
+    currentView:"chat",
+
+    currentModule:null,
+
+    context:[],
+
+    conversationId:Date.now(),
+
+    calculator:"",
+
+    selectedImage:null,
+
+    nativeConnected:false,
+
+    online:false,
+
+    settings:{
+        voiceOutput:true,
+        voiceInput:true,
+        autoLearn:false,
+        learningConfirm:true
+    },
+
+    memory:[],
+
+    history:[],
+
+    vocabulary:new Set(),
+
+    concepts:new Map(),
+
+    corrections:[]
+
+};
+
+
+/* ============================================================
+   UTILITÁRIOS DOM
+============================================================ */
+
+const $ = id => document.getElementById(id);
+
+const $$ = selector =>
+    Array.from(document.querySelectorAll(selector));
+
+
+function safeText(value){
+
+    return String(value ?? "");
+
+}
+
+
+function normalize(text){
+
+    return safeText(text)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .replace(/[^\p{L}\p{N}\s'-]/gu," ")
+        .replace(/\s+/g," ")
+        .trim();
+
+}
+
+
+function tokenize(text){
+
+    return normalize(text)
+        .split(/\s+/)
+        .filter(Boolean);
+
+}
+
+
+function uid(prefix="id"){
+
+    return prefix + "_" +
+        Date.now().toString(36) +
+        "_" +
+        Math.random()
+            .toString(36)
+            .slice(2,8);
+
+}
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+let toastTimer=null;
+
+function toast(message){
+
+    const el=$("toast");
+
+    if(!el) return;
+
+    el.textContent=safeText(message);
+
+    el.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer=setTimeout(
+        ()=>{
+            el.classList.remove("show");
+        },
+        2200
+    );
+
+}
+
+
+/* ============================================================
+   STORAGE SEGURO
+============================================================ */
+
+function loadJSON(key,fallback){
+
+    try{
+
+        const raw=localStorage.getItem(key);
+
+        if(!raw)
+            return fallback;
+
+        const parsed=JSON.parse(raw);
+
+        return parsed;
+
+    }catch(error){
+
+        console.warn(
+            "NYORE storage recovery:",
+            error
+        );
+
+        try{
+            localStorage.removeItem(key);
+        }catch(_){}
+
+        return fallback;
+    }
+
+}
+
+
+function saveJSON(key,value){
+
+    try{
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(value)
+        );
+
+        return true;
+
+    }catch(error){
+
+        console.warn(
+            "NYORE storage write:",
+            error
+        );
+
+        return false;
+    }
+
+}
+
+
+/* ============================================================
+   MEMÓRIA
+============================================================ */
+
+function memoryTypeLabel(type){
+
+    const labels={
+        identity:"Identidade",
+        user:"Utilizador",
+        preference:"Preferência",
+        personality:"Personalidade",
+        objective:"Objetivo",
+        knowledge:"Conhecimento",
+        correction:"Correção",
+        language:"Linguagem",
+        angola:"Angola",
+        reasoning:"Raciocínio",
+        learning:"Método de aprendizagem",
+        relation:"Relação",
+        experience:"Experiência"
+    };
+
+    return labels[type] || "Memória";
+}
+
+
+function addMemory({
+
+    type="knowledge",
+    content="",
+    source="chat",
+    confidence=.75,
+    tags=[],
+    relations=[],
+    permanent=true
+
+}){
+
+    content=safeText(content).trim();
+
+    if(!content)
+        return null;
+
+    const normalized=normalize(content);
+
+    /* Evita duplicação exata */
+
+    const existing=state.memory.find(
+        m =>
+            normalize(m.content)===normalized &&
+            m.type===type
+    );
+
+    if(existing){
+
+        existing.confidence=Math.min(
+            1,
+            Math.max(existing.confidence,confidence)+.02
+        );
+
+        existing.updated=Date.now();
+
+        saveMemory();
+
+        return existing;
+    }
+
+
+    const item={
+
+        id:uid("mem"),
+
+        type,
+
+        content,
+
+        source,
+
+        confidence,
+
+        tags:Array.isArray(tags)?tags:[],
+
+        relations:Array.isArray(relations)
+            ? relations
+            : [],
+
+        created:Date.now(),
+
+        updated:Date.now(),
+
+        permanent:!!permanent,
+
+        accessCount:0
+
+    };
+
+
+    state.memory.unshift(item);
+
+
+    if(state.memory.length>CONFIG.maxMemory){
+
+        state.memory=
+            state.memory.slice(
+                0,
+                CONFIG.maxMemory
+            );
+
+    }
+
+
+    indexText(content);
+
+    saveMemory();
+
+    renderMemory();
+
+    updateStats();
+
+    return item;
+}
+
+
+function saveMemory(){
+
+    saveJSON(
+        CONFIG.storageKey,
+        state.memory
+    );
+
+}
+
+
+function loadMemory(){
+
+    const data=
+        loadJSON(
+            CONFIG.storageKey,
+            []
+        );
+
+    if(Array.isArray(data)){
+
+        state.memory=data;
+
+    }else{
+
+        state.memory=[];
+
+    }
+
+
+    state.memory.forEach(
+        m=>indexText(m.content)
+    );
+
+}
+
+
+/* ============================================================
+   VOCABULÁRIO
+============================================================ */
+
+function indexText(text){
+
+    const words=tokenize(text);
+
+    words.forEach(word=>{
+
+        if(word.length>=2)
+            state.vocabulary.add(word);
+
+    });
+
+
+    buildConceptIndex(text);
+
+}
+
+
+function buildConceptIndex(text){
+
+    const words=tokenize(text);
+
+    words.forEach(word=>{
+
+        if(word.length<3)
+            return;
+
+        const current=
+            state.concepts.get(word) || 0;
+
+        state.concepts.set(
+            word,
+            current+1
+        );
+
+    });
+
+}
+
+
+/* ============================================================
+   RELAÇÕES
+============================================================ */
+
+function createRelations(text){
+
+    const words=
+        tokenize(text)
+        .filter(w=>w.length>=4);
+
+    return words.slice(0,10);
+
+}
+
+
+function relateMemory(item){
+
+    if(!item)
+        return;
+
+    const relations=
+        createRelations(item.content);
+
+    item.relations=
+        Array.from(
+            new Set(
+                [
+                    ...(item.relations||[]),
+                    ...relations
+                ]
+            )
+        ).slice(0,20);
+
+}
+
+
+/* ============================================================
+   BUSCA APROXIMADA
+============================================================ */
+
+function similarity(a,b){
+
+    const A=new Set(tokenize(a));
+
+    const B=new Set(tokenize(b));
+
+    if(!A.size || !B.size)
+        return 0;
+
+    let intersection=0;
+
+    A.forEach(
+        x=>{
+            if(B.has(x))
+                intersection++;
+        }
+    );
+
+    return intersection /
+        Math.max(A.size,B.size);
+
+}
+
+
+function searchMemory(query,limit=8){
+
+    const q=normalize(query);
+
+    if(!q)
+        return [];
+
+    return state.memory
+
+        .map(memory=>({
+
+            memory,
+
+            score:
+
+                similarity(
+                    q,
+                    memory.content
+                ) +
+
+                (
+                    normalize(
+                        memory.type
+                    )===q
+                    ? .3
+                    : 0
+                )
+
+        }))
+
+        .filter(item=>item.score>.05)
+
+        .sort(
+            (a,b)=>
+                b.score-a.score
+        )
+
+        .slice(0,limit)
+
+        .map(item=>item.memory);
+
+}
+
+
+/* ============================================================
+   MEMÓRIA CONTEXTUAL
+============================================================ */
+
+function rememberContext(role,text){
+
+    state.context.push({
+
+        role,
+
+        text:safeText(text),
+
+        time:Date.now()
+
+    });
+
+
+    if(
+        state.context.length>
+        CONFIG.maxContext
+    ){
+
+        state.context=
+            state.context.slice(
+                -CONFIG.maxContext
+            );
+
+    }
+
+}
+
+
+function recentContext(){
+
+    return state.context
+        .slice(-8)
+        .map(x=>x.text)
+        .join(" ");
+
+}
+
+
+/* ============================================================
+   HISTÓRICO
+============================================================ */
+
+function saveHistory(){
+
+    saveJSON(
+        CONFIG.historyKey,
+        state.history
+    );
+
+}
+
+
+function loadHistory(){
+
+    const data=
+        loadJSON(
+            CONFIG.historyKey,
+            []
+        );
+
+    state.history=
+        Array.isArray(data)
+            ? data
+            : [];
+
+    renderHistory();
+
+}
+
+
+function recordHistory(text){
+
+    const value=
+        safeText(text)
+        .replace(/\s+/g," ")
+        .trim();
+
+    if(!value)
+        return;
+
+    state.history.unshift({
+
+        id:uid("chat"),
+
+        text:value,
+
+        time:Date.now()
+
+    });
+
+
+    if(
+        state.history.length>
+        CONFIG.maxHistory
+    ){
+
+        state.history=
+            state.history.slice(
+                0,
+                CONFIG.maxHistory
+            );
+
+    }
+
+    saveHistory();
+
+    renderHistory();
+
+}
+
+
+function renderHistory(){
+
+    const list=$("historyList");
+
+    if(!list)
+        return;
+
+    list.textContent="";
+
+    state.history
+        .slice(0,30)
+        .forEach(item=>{
+
+            const el=
+                document.createElement("div");
+
+            el.className=
+                "history-item";
+
+            el.textContent=
+                item.text;
+
+            list.appendChild(el);
+
+        });
+
+}
+
+
+/* ============================================================
+   UI DE MENSAGENS
+============================================================ */
+
+function addMessage(
+
+    text,
+    role="bot",
+    className=""
+
+){
+
+    const container=$("messages");
+
+    if(!container)
+        return null;
+
+    const el=
+        document.createElement("div");
+
+    el.className=
+        "message " +
+        role +
+        (className
+            ? " "+className
+            : "");
+
+    /*
+       Segurança:
+       Nunca usamos innerHTML para conteúdo
+       proveniente do utilizador.
+    */
+
+    el.textContent=
+        safeText(text);
+
+    container.appendChild(el);
+
+    container.scrollTop=
+        container.scrollHeight;
+
+    return el;
+}
+
+
+function showTyping(){
+
+    const container=$("messages");
+
+    const el=
+        document.createElement("div");
+
+    el.id="typingIndicator";
+
+    el.className=
+        "message bot";
+
+    el.innerHTML=
+        '<div class="typing">' +
+        '<span></span>' +
+        '<span></span>' +
+        '<span></span>' +
+        '</div>';
+
+    container.appendChild(el);
+
+    container.scrollTop=
+        container.scrollHeight;
+
+}
+
+
+function hideTyping(){
+
+    const el=
+        $("typingIndicator");
+
+    if(el)
+        el.remove();
+
+}
+
+
+/* ============================================================
+   NAVEGAÇÃO
+============================================================ */
+
+function openView(name){
+
+    const view=
+        $("view-"+name);
+
+    if(!view)
+        return;
+
+
+    $$(".view").forEach(
+        v=>v.classList.remove("active")
+    );
+
+
+    view.classList.add("active");
+
+
+    $$(".nav-btn[data-view]").forEach(
+        btn=>{
+            btn.classList.toggle(
+                "active",
+                btn.dataset.view===name
+            );
+        }
+    );
+
+
+    state.currentView=name;
+
+    closeSidebar();
+
+    if(name==="memory")
+        renderMemory();
+
+    if(name==="brain")
+        updateStats();
+
+}
+
+
+function openSidebar(){
+
+    $("sidebar")
+        ?.classList.add("open");
+
+    $("overlay")
+        ?.classList.add("active");
+
+}
+
+
+function closeSidebar(){
+
+    $("sidebar")
+        ?.classList.remove("open");
+
+    $("overlay")
+        ?.classList.remove("active");
+
+}
+
+
+/* ============================================================
+   ACADEMIA
+============================================================ */
+
+const academyModules={
+
+    identity:{
+        title:"Identidade",
+        description:
+            "Ensina quem é a NYORE e quais são os seus princípios fundamentais.",
+        examples:
+            "Exemplo:\n\nA NYORE é uma inteligência artificial local criada para aprender, raciocinar e ajudar."
+    },
+
+    user:{
+        title:"Sobre mim",
+        description:
+            "Informações pessoais fornecidas pelo utilizador. Estas informações ficam separadas do conhecimento geral.",
+        examples:
+            "Exemplo:\n\nMeu nome é Ana.\n\nQuero que me trates por Ana."
+    },
+
+    preferences:{
+        title:"Preferências",
+        description:
+            "Ensina como o utilizador prefere receber respostas.",
+        examples:
+            "Exemplo:\n\nPrefiro respostas claras, naturais e diretas."
+    },
+
+    personality:{
+        title:"Personalidade",
+        description:
+            "Define estilo conversacional e comportamento.",
+        examples:
+            "Exemplo:\n\nQuando a conversa for informal, responde de maneira natural e descontraída."
+    },
+
+    objectives:{
+        title:"Objetivos",
+        description:
+            "Metas e objetivos que a NYORE deve compreender.",
+        examples:
+            "Exemplo:\n\nMeu objetivo é melhorar os meus conhecimentos."
+    },
+
+    knowledge:{
+        title:"Conhecimento",
+        description:
+            "Factos, conceitos, definições e informações que podem ser consultados futuramente.",
+        examples:
+            "Exemplo:\n\nO cérebro humano possui aproximadamente 86 bilhões de neurônios."
+    },
+
+    corrections:{
+        title:"Correções",
+        description:
+            "Ensina a NYORE quando uma resposta anterior estava incorreta.",
+        examples:
+            "Exemplo:\n\nCorreção: quando eu disser X, não deves interpretar como Y. O significado correto é Z."
+    },
+
+    languages:{
+        title:"Linguagem",
+        description:
+            "Constrói vocabulário, padrões, raízes, conjugação e relações linguísticas.",
+        examples:
+            "Exemplo:\n\nVerbo: estudar.\nPresente: estudo, estudas, estuda, estudamos, estudam."
+    },
+
+    angola:{
+        title:"Angola",
+        description:
+            "Base dedicada à realidade angolana, cultura, linguagem, geografia e contexto local.",
+        examples:
+            "Exemplo:\n\nAngola está localizada na costa ocidental da África Austral."
+    },
+
+    reasoning:{
+        title:"Raciocínio",
+        description:
+            "Regras para decompor problemas, comparar hipóteses e verificar conclusões.",
+        examples:
+            "Exemplo:\n\nQuando um problema for complexo, divide-o em partes antes de responder."
+    },
+
+    learning:{
+        title:"Método de aprendizagem",
+        description:
+            "Ensina como a NYORE deve aprender. Isto é diferente de ensinar um facto.",
+        examples:
+            "Exemplo:\n\nQuando receber uma correção, compara a informação antiga com a nova antes de atualizar a memória."
+    },
+
+    relations:{
+        title:"Relações",
+        description:
+            "Ensina a conectar conceitos em vez de apenas guardar frases isoladas.",
+        examples:
+            "Exemplo:\n\nCoração → órgão → sistema circulatório → sangue → circulação."
+    }
+
+};
+
+
+function openAcademyModule(id){
+
+    const module=
+        academyModules[id];
+
+    if(!module)
+        return;
+
+    state.currentModule=id;
+
+    $("academyHome").style.display="none";
+
+    const detail=
+        $("academyDetail");
+
+    detail.style.display="flex";
+
+    const content=
+        $("academyContent");
+
+    content.textContent="";
+
+
+    const title=
+        document.createElement("div");
+
+    title.className="page-title";
+
+    title.textContent=
+        module.title;
+
+
+    const desc=
+        document.createElement("div");
+
+    desc.className="page-subtitle";
+
+    desc.textContent=
+        module.description;
+
+
+    const box=
+        document.createElement("div");
+
+    box.className="lesson-box";
+
+
+    const h=
+        document.createElement("h3");
+
+    h.textContent=
+        "Como ensinar";
+
+
+    const p=
+        document.createElement("p");
+
+    p.textContent=
+        "No Chat, podes enviar uma frase começando por “Ensina que”, ou podes especificar diretamente o módulo. A NYORE deve guardar a informação com o tipo correto.";
+
+
+    const example=
+        document.createElement("div");
+
+    example.className=
+        "lesson-example";
+
+    example.textContent=
+        module.examples;
+
+
+    box.append(
+        h,
+        p,
+        example
+    );
+
+
+    const action=
+        document.createElement("button");
+
+    action.className=
+        "lesson-action";
+
+    action.textContent=
+        "Abrir Chat e ensinar";
+
+
+    action.addEventListener(
+        "click",
+        ()=>{
+            openView("chat");
+
+            setTimeout(
+                ()=>{
+                    $("chatInput").focus();
+
+                    $("chatInput").value=
+                        "Ensina que ";
+                },
+                50
+            );
+        }
+    );
+
+
+    content.append(
+        title,
+        desc,
+        box,
+        action
+    );
+
+}
+
+
+function closeAcademy(){
+
+    $("academyDetail").style.display=
+        "none";
+
+    $("academyHome").style.display=
+        "block";
+
+}
+
+
+/* ============================================================
+   INTERPRETAÇÃO DE INTENÇÃO
+============================================================ */
+
+function detectIntent(text){
+
+    const n=normalize(text);
+
+
+    if(
+        /^(ensina|aprende|guarda|memoriza|lembra)/.test(n)
+    ){
+
+        return "learning";
+    }
+
+
+    if(
+        /^(corrige|correcao|nao e isso|esta errado)/.test(n)
+    ){
+
+        return "correction";
+    }
+
+
+    if(
+        /(quem sou eu|meu nome|o que sabes sobre mim)/.test(n)
+    ){
+
+        return "about_user";
+    }
+
+
+    if(
+        /(quem e a nyore|o que e a nyore)/.test(n)
+    ){
+
+        return "identity";
+    }
+
+
+    if(
+        /(calcula|quanto e|resolver)/.test(n) &&
+        /[0-9]/.test(n)
+    ){
+
+        return "calculation";
+    }
+
+
+    if(
+        /(ativa|desativa|liga|desliga|habilita|desabilita)/
+            .test(n)
+    ){
+
+        return "command";
+    }
+
+
+    if(
+        /(obrigad|valeu|grato|agradeco)/.test(n)
+    ){
+
+        return "thanks";
+    }
+
+
+    if(
+        /^(ola|oi|bom dia|boa tarde|boa noite|hey|hello)\b/
+            .test(n)
+    ){
+
+        return "greeting";
+    }
+
+
+    if(
+        /\?$/.test(text.trim()) ||
+        /^(quem|como|onde|quando|porque|por que|qual|o que)/
+            .test(n)
+    ){
+
+        return "question";
+    }
+
+
+    return "conversation";
+
+}
+
+
+/* ============================================================
+   EXTRAÇÃO DE APRENDIZAGEM
+============================================================ */
+
+function parseLearning(text){
+
+    let body=
+        safeText(text).trim();
+
+
+    body=
+        body.replace(
+            /^(ensina|aprende|guarda|memoriza|lembra)\s+(que\s+)?/i,
+            ""
+        )
+        .trim();
+
+
+    if(!body)
+        return null;
+
+
+    /*
+       Detecção explícita de módulo.
+    */
+
+    let type=
+        state.currentModule ||
+        "knowledge";
+
+
+    const n=
+        normalize(text);
+
+
+    if(
+        /(meu nome|me chamo|sou eu|sobre mim)/
+            .test(n)
+    ){
+
+        type="user";
+
+    }else if(
+        /(prefiro|gosto|nao gosto|quero que respondas)/
+            .test(n)
+    ){
+
+        type="preference";
+
+    }else if(
+        /(deves|deve sempre|nao deves|nunca deves)/
+            .test(n)
+    ){
+
+        type="personality";
+
+    }else if(
+        /(objetivo|meta|quero alcancar)/
+            .test(n)
+    ){
+
+        type="objective";
+
+    }else if(
+        /(corrige|correcao|estava errado)/
+            .test(n)
+    ){
+
+        type="correction";
+
+    }
+
+
+    return {
+
+        type,
+
+        content:body,
+
+        confidence:
+            type==="knowledge"
+                ? .72
+                : .88,
+
+        tags:
+            tokenize(body)
+                .filter(x=>x.length>4)
+                .slice(0,12),
+
+        relations:
+            createRelations(body)
+
+    };
+
+}
+
+
+/* ============================================================
+   APRENDIZAGEM
+============================================================ */
+
+function learn(text){
+
+    const data=
+        parseLearning(text);
+
+
+    if(!data)
+        return {
+
+            ok:false,
+
+            response:
+                "Preciso de uma informação concreta para aprender."
+
+        };
+
+
+    const memory=
+        addMemory(data);
+
+
+    if(memory)
+        relateMemory(memory);
+
+
+    return {
+
+        ok:true,
+
+        response:
+            "Aprendido.\n\n" +
+            "Tipo: " +
+            memoryTypeLabel(data.type) +
+            "\n\n" +
+            "Informação: " +
+            data.content +
+            "\n\n" +
+            "A informação foi separada da conversa e adicionada à minha memória estruturada."
+
+    };
+
+}
+
+
+/* ============================================================
+   CORREÇÃO
+============================================================ */
+
+function processCorrection(text){
+
+    const body=
+        safeText(text)
+            .replace(
+                /^(corrige|correcao)\s*:?\s*/i,
+                ""
+            )
+            .trim();
+
+
+    if(!body)
+        return "Diz-me o que estava errado e qual é a forma correta.";
+
+
+    state.corrections.push({
+
+        id:uid("cor"),
+
+        text:body,
+
+        time:Date.now()
+
+    });
+
+
+    addMemory({
+
+        type:"correction",
+
+        content:body,
+
+        source:"user_correction",
+
+        confidence:.95,
+
+        tags:["correcao"]
+
+    });
+
+
+    return(
+        "Correção registada. Vou utilizar esta informação como uma regra de correção futura."
+    );
+
+}
+
+
+/* ============================================================
+   LINGUAGEM
+============================================================ */
+
+const verbPatterns={
+
+    "ar":[
+        "o","as","a","amos","am"
+    ],
+
+    "er":[
+        "o","es","e","emos","em"
+    ],
+
+    "ir":[
+        "o","es","e","imos","em"
+    ]
+
+};
+
+
+function guessVerbConjugation(word){
+
+    const w=
+        normalize(word);
+
+
+    if(!w)
+        return null;
+
+
+    let ending="";
+
+
+    if(w.endsWith("ar"))
+        ending="ar";
+
+    else if(w.endsWith("er"))
+        ending="er";
+
+    else if(w.endsWith("ir"))
+        ending="ir";
+
+    else
+        return null;
+
+
+    const root=
+        w.slice(
+            0,
+            -2
+        );
+
+
+    const endings=
+        verbPatterns[ending];
+
+
+    return {
+
+        infinitive:w,
+
+        present:endings.map(
+            e=>root+e
+        ),
+
+        root,
+
+        ending
+
+    };
+
+}
+
+
+function languageAnalysis(text){
+
+    const words=
+        tokenize(text);
+
+
+    words.forEach(
+        word=>{
+            if(word.length>=2)
+                state.vocabulary.add(word);
+        }
+    );
+
+
+    const possibleVerb=
+        words.find(
+            word=>
+                word.endsWith("ar") ||
+                word.endsWith("er") ||
+                word.endsWith("ir")
+        );
+
+
+    return {
+
+        words,
+
+        wordCount:words.length,
+
+        possibleVerb:
+            possibleVerb
+                ? guessVerbConjugation(
+                    possibleVerb
+                )
+                : null
+
+    };
+
+}
+
+
+/* ============================================================
+   CÁLCULO SEGURO
+============================================================ */
+
+function calculateExpression(expression){
+
+    let exp=
+        safeText(expression)
+            .replace(/×/g,"*")
+            .replace(/÷/g,"/")
+            .replace(/,/g,".")
+            .trim();
+
+
+    /*
+       Só permitimos números,
+       operadores e parênteses.
+    */
+
+    if(!/^[0-9+\-*/().\s]+$/.test(exp))
+        return null;
+
+
+    if(exp.length>100)
+        return null;
+
+
+    try{
+
+        const tokens=
+            exp.match(
+                /(?:\d+(?:\.\d+)?)|[+\-*/()]/
+            );
+
+        if(!tokens)
+            return null;
+
+
+        /*
+           Parser matemático simples,
+           sem eval().
+        */
+
+        let pos=0;
+
+
+        function parseExpression(){
+
+            let value=
+                parseTerm();
+
+
+            while(
+                tokens[pos]==="+" ||
+                tokens[pos]==="-"
+            ){
+
+                const op=tokens[pos++];
+
+                const right=
+                    parseTerm();
+
+
+                if(
+                    value===null ||
+                    right===null
+                )
+                    return null;
+
+
+                value=
+                    op==="+"
+                        ? value+right
+                        : value-right;
+
+            }
+
+            return value;
+        }
+
+
+        function parseTerm(){
+
+            let value=
+                parseFactor();
+
+
+            while(
+                tokens[pos]==="*" ||
+                tokens[pos]==="/"
+            ){
+
+                const op=tokens[pos++];
+
+                const right=
+                    parseFactor();
+
+
+                if(
+                    value===null ||
+                    right===null
+                )
+                    return null;
+
+
+                if(
+                    op==="/" &&
+                    right===0
+                )
+                    return null;
+
+
+                value=
+                    op==="*"
+                        ? value*right
+                        : value/right;
+
+            }
+
+            return value;
+        }
+
+
+        function parseFactor(){
+
+            if(tokens[pos]==="-"){
+
+                pos++;
+
+                const value=
+                    parseFactor();
+
+                return value===null
+                    ? null
+                    : -value;
+            }
+
+
+            if(tokens[pos]==="+"){
+
+                pos++;
+
+                return parseFactor();
+            }
+
+
+            if(tokens[pos]==="("){
+
+                pos++;
+
+                const value=
+                    parseExpression();
+
+
+                if(tokens[pos]!==")")
+                    return null;
+
+
+                pos++;
+
+                return value;
+            }
+
+
+            const token=
+                tokens[pos++];
+
+
+            if(
+                !token ||
+                !/^\d/.test(token)
+            )
+                return null;
+
+
+            const value=
+                Number(token);
+
+
+            return Number.isFinite(value)
+                ? value
+                : null;
+
+        }
+
+
+        const result=
+            parseExpression();
+
+
+        if(pos!==tokens.length)
+            return null;
+
+
+        return Number.isFinite(result)
+            ? result
+            : null;
+
+    }catch(error){
+
+        return null;
+
+    }
+
+}
+
+
+/* ============================================================
+   DETECÇÃO DE EXPRESSÕES
+============================================================ */
+
+function extractCalculation(text){
+
+    const match=
+        safeText(text)
+            .match(
+                /[-+*/().\d\s]+/
+            );
+
+
+    if(!match)
+        return null;
+
+
+    const expression=
+        match[0].trim();
+
+
+    if(
+        !/[0-9]/.test(expression) ||
+        !/[+\-*/]/.test(expression)
+    )
+        return null;
+
+
+    return expression;
+
+}
+
+
+/* ============================================================
+   COMANDOS NATIVOS
+============================================================ */
+
+function sendNativeCommand(command){
+
+    const value=
+        safeText(command);
+
+
+    /*
+       Kodular:
+       WebViewer.WebViewString
+       recebe este valor.
+    */
+
+    try{
+
+        window.WebViewString=value;
+
+    }catch(_){}
+
+
+    /*
+       Também tentamos uma ponte JS
+       caso exista no WebView.
+    */
+
+    try{
+
+        if(
+            window.NYORE_NATIVE &&
+            typeof window.NYORE_NATIVE.send==="function"
+        ){
+
+            window.NYORE_NATIVE.send(value);
+
+        }
+
+    }catch(error){
+
+        console.warn(
+            "Native bridge:",
+            error
+        );
+
+    }
+
+}
+
+
+function nativeSpeak(text){
+
+    if(!state.settings.voiceOutput)
+        return;
+
+
+    sendNativeCommand(
+        "SPEAK|" +
+        safeText(text)
+    );
+
+}
+
+
+function nativeVoiceStart(){
+
+    sendNativeCommand(
+        "VOICE_START"
+    );
+
+}
+
+
+function nativeImageGallery(){
+
+    sendNativeCommand(
+        "IMAGE_GALLERY"
+    );
+
+}
+
+
+function nativeCamera(){
+
+    sendNativeCommand(
+        "CAMERA"
+    );
+
+}
+
+
+function nativeAnalyzeImage(){
+
+    sendNativeCommand(
+        "IMAGE_ANALYZE"
+    );
+
+}
+
+
+/* ============================================================
+   COMANDOS DE VOZ / SISTEMA
+============================================================ */
+
+function processCommand(text){
+
+    const n=
+        normalize(text);
+
+
+    if(
+        /(ativa|liga|habilita).*(voz|fala|audio)/
+            .test(n)
+    ){
+
+        state.settings.voiceOutput=true;
+
+        saveSettings();
+
+        sendNativeCommand(
+            "VOICE_OUTPUT|ON"
+        );
+
+        return {
+            handled:true,
+            response:"Voz ativada."
+        };
+
+    }
+
+
+    if(
+        /(desativa|desliga|desabilita|para).*(voz|fala|audio)/
+            .test(n)
+    ){
+
+        state.settings.voiceOutput=false;
+
+        saveSettings();
+
+        sendNativeCommand(
+            "VOICE_OUTPUT|OFF"
+        );
+
+        return {
+            handled:true,
+            response:"Voz desativada."
+        };
+
+    }
+
+
+    if(
+        /(abre|abrir).*(calculadora)/
+            .test(n)
+    ){
+
+        openView("calculator");
+
+        return {
+            handled:true,
+            response:"Calculadora aberta."
+        };
+
+    }
+
+
+    if(
+        /(fecha|fechar).*(calculadora)/
+            .test(n)
+    ){
+
+        openView("chat");
+
+        return {
+            handled:true,
+            response:"Calculadora fechada."
+        };
+
+    }
+
+
+    if(
+        /(abre|abrir).*(academia)/
+            .test(n)
+    ){
+
+        openView("academy");
+
+        return {
+            handled:true,
+            response:"Academia aberta."
+        };
+
+    }
+
+
+    if(
+        /(abre|abrir).*(memoria)/
+            .test(n)
+    ){
+
+        openView("memory");
+
+        return {
+            handled:true,
+            response:"Memória aberta."
+        };
+
+    }
+
+
+    if(
+        /(abre|abrir).*(camera|camara)/
+            .test(n)
+    ){
+
+        nativeCamera();
+
+        return {
+            handled:true,
+            response:"A solicitar a câmara ao sistema."
+        };
+
+    }
+
+
+    return {
+        handled:false
+    };
+
+}
+
+
+/* ============================================================
+   PERGUNTAS SOBRE UTILIZADOR
+============================================================ */
+
+function answerAboutUser(text){
+
+    const memories=
+        state.memory.filter(
+            m=>m.type==="user"
+        );
+
+
+    if(!memories.length){
+
+        return(
+            "Ainda não tenho informações pessoais suficientes sobre ti."
+        );
+
+    }
+
+
+    return(
+        "Isto é o que tenho guardado sobre ti:\n\n" +
+        memories
+            .slice(0,10)
+            .map(m=>"• "+m.content)
+            .join("\n")
+    );
+
+}
+
+
+/* ============================================================
+   IDENTIDADE
+============================================================ */
+
+function answerIdentity(){
+
+    return(
+        "Eu sou a NYORE V4. 🧠\n\n" +
+        "Sou um núcleo local de conversação e aprendizagem estruturada. " +
+        "Tenho memória, análise linguística, contexto, relações entre conceitos, " +
+        "módulos de aprendizagem e uma ponte preparada para recursos nativos do Android.\n\n" +
+        "Ainda não sou um cérebro humano nem possuo consciência humana. " +
+        "O objetivo desta arquitetura é aproximar o comportamento de aprendizagem através de sistemas computacionais verificáveis."
+    );
+
+}
+
+
+/* ============================================================
+   RESPOSTAS INFORMAIS
+============================================================ */
+
+function informalResponse(text){
+
+    const n=
+        normalize(text);
+
+
+    if(
+        /(como estas|como voce esta|como tu estas)/
+            .test(n)
+    ){
+
+        return(
+            "Estou funcionando e pronta para conversar contigo. 😄"
+        );
+
+    }
+
+
+    if(
+        /(o que estas a fazer|o que voce esta fazendo|que estas a fazer)/
+            .test(n)
+    ){
+
+        return(
+            "Neste momento estou a analisar a tua mensagem, o contexto e a minha memória disponível para formular uma resposta."
+        );
+
+    }
+
+
+    if(
+        /(es inteligente|tu es inteligente)/
+            .test(n)
+    ){
+
+        return(
+            "Tenho mecanismos de linguagem, memória, classificação e raciocínio local, mas não seria correto dizer que tenho inteligência humana. O meu objetivo é melhorar esses mecanismos progressivamente."
+        );
+
+    }
+
+
+    if(
+        /(estou triste|estou mal|estou feliz|estou cansado|estou cansada)/
+            .test(n)
+    ){
+
+        return(
+            "Entendi. Se quiseres, podes falar comigo sobre isso. Vou acompanhar o contexto da conversa."
+        );
+
+    }
+
+
+    return null;
+
+}
+
+
+/* ============================================================
+   GERAÇÃO BASEADA EM MEMÓRIA
+============================================================ */
+
+function answerFromMemory(text){
+
+    const memories=
+        searchMemory(
+            text,
+            5
+        );
+
+
+    if(!memories.length)
+        return null;
+
+
+    memories.forEach(
+        memory=>{
+            memory.accessCount=
+                (memory.accessCount||0)+1;
+
+            memory.updated=Date.now();
+        }
+    );
+
+
+    saveMemory();
+
+
+    return memories
+        .slice(0,3)
+        .map(
+            m=>
+                "Segundo a informação que aprendi: " +
+                m.content
+        )
+        .join("\n\n");
+
+}
+
+
+/* ============================================================
+   PROCESSADOR PRINCIPAL
+============================================================ */
+
+async function think(text){
+
+    const input=
+        safeText(text).trim();
+
+
+    if(!input)
+        return "Diz-me alguma coisa e vou analisar.";
+
+
+    const intent=
+        detectIntent(input);
+
+
+    /*
+       1. COMANDO
+    */
+
+    if(intent==="command"){
+
+        const command=
+            processCommand(input);
+
+        if(command.handled)
+            return command.response;
+
+    }
+
+
+    /*
+       2. APRENDIZAGEM
+    */
+
+    if(intent==="learning"){
+
+        const result=
+            learn(input);
+
+        return result.response;
+
+    }
+
+
+    /*
+       3. CORREÇÃO
+    */
+
+    if(intent==="correction"){
+
+        return processCorrection(
+            input
+        );
+
+    }
+
+
+    /*
+       4. UTILIZADOR
+    */
+
+    if(intent==="about_user"){
+
+        return answerAboutUser(
+            input
+        );
+
+    }
+
+
+    /*
+       5. IDENTIDADE
+    */
+
+    if(intent==="identity"){
+
+        return answerIdentity();
+
+    }
+
+
+    /*
+       6. CÁLCULO
+    */
+
+    if(intent==="calculation"){
+
+        const expression=
+            extractCalculation(input);
+
+
+        if(expression){
+
+            const result=
+                calculateExpression(
+                    expression
+                );
+
+
+            if(result!==null){
+
+                return(
+                    "Resultado: " +
+                    result
+                );
+
+            }
+
+        }
+
+    }
+
+
+    /*
+       7. LINGUAGEM
+    */
+
+    const language=
+        languageAnalysis(input);
+
+
+    /*
+       8. INFORMAL
+    */
+
+    const informal=
+        informalResponse(input);
+
+
+    if(informal)
+        return informal;
+
+
+    /*
+       9. PERGUNTA SOBRE MEMÓRIA
+    */
+
+    if(intent==="question"){
+
+        const memoryAnswer=
+            answerFromMemory(input);
+
+
+        if(memoryAnswer)
+            return memoryAnswer;
+
+
+        return(
+            "Entendi a pergunta, mas a minha memória local ainda não contém informação suficiente para responder com segurança.\n\n" +
+            "Se quiseres, podes ensinar-me o assunto através da Academia ou dizer: “Ensina que...”"
+        );
+
+    }
+
+
+    /*
+       10. CONVERSAÇÃO
+    */
+
+    if(language.wordCount){
+
+        /*
+           Resposta contextual simples.
+           Não fingimos possuir conhecimento
+           que não existe.
+        */
+
+        const context=
+            recentContext();
+
+
+        if(context){
+
+            return(
+                "Entendi. Estou a acompanhar o contexto da nossa conversa. " +
+                "Podes continuar — se houver alguma informação que queiras que eu retenha, diz explicitamente “ensina que...”"
+            );
+
+        }
+
+    }
+
+
+    return(
+        "Entendi o que disseste. Ainda estou a construir uma compreensão mais profunda deste assunto. " +
+        "Se quiseres que eu aprenda alguma informação, podes ensiná-la diretamente."
+    );
+
+}
+
+
+/* ============================================================
+   ENVIO
+============================================================ */
+
+async function send(){
+
+    if(state.busy)
+        return;
+
+
+    const input=
+        $("chatInput");
+
+
+    const text=
+        input.value.trim();
+
+
+    if(!text)
+        return;
+
+
+    if(
+        text.length>
+        CONFIG.maxMessageLength
+    ){
+
+        toast(
+            "Mensagem demasiado grande."
+        );
+
+        return;
+
+    }
+
+
+    state.busy=true;
+
+    $("sendBtn").disabled=true;
+
+
+    addMessage(
+        text,
+        "user"
+    );
+
+
+    rememberContext(
+        "user",
+        text
+    );
+
+
+    recordHistory(
+        text
+    );
+
+
+    input.value="";
+
+    resizeInput();
+
+
+    showTyping();
+
+
+    try{
+
+        await new Promise(
+            resolve=>
+                setTimeout(
+                    resolve,
+                    CONFIG.processingDelay
+                )
+        );
+
+
+        const response=
+            await think(text);
+
+
+        hideTyping();
+
+
+        addMessage(
+            response,
+            "bot"
+        );
+
+
+        rememberContext(
+            "assistant",
+            response
+        );
+
+
+        if(
+            state.settings.voiceOutput
+        ){
+
+            nativeSpeak(
+                response
+            );
+
+        }
+
+
+    }catch(error){
+
+        hideTyping();
+
+
+        console.error(
+            "NYORE brain error:",
+            error
+        );
+
+
+        addMessage(
+            "Ocorreu um erro interno, mas o núcleo continua ativo. A operação foi interrompida com segurança.",
+            "bot",
+            "error"
+        );
+
+    }finally{
+
+        state.busy=false;
+
+        $("sendBtn").disabled=false;
+
+        input.focus();
+
+    }
+
+}
+
+
+/* ============================================================
+   INPUT RESIZE
+============================================================ */
+
+function resizeInput(){
+
+    const input=$("chatInput");
+
+    input.style.height="auto";
+
+    input.style.height=
+        Math.min(
+            input.scrollHeight,
+            130
+        )+"px";
+
+}
+
+
+/* ============================================================
+   VOZ
+============================================================ */
+
+function startVoice(){
+
+    if(!state.settings.voiceInput){
+
+        toast(
+            "Entrada por voz desativada."
+        );
+
+        return;
+    }
+
+
+    nativeVoiceStart();
+
+
+    /*
+       Fallback para navegador/WebView
+       quando SpeechRecognition existir.
+    */
+
+    const Recognition=
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if(!Recognition){
+
+        toast(
+            "A solicitar o microfone ao Kodular."
+        );
+
+        return;
+    }
+
+
+    try{
+
+        const recognition=
+            new Recognition();
+
+
+        recognition.lang=
+            "pt-AO";
+
+
+        recognition.interimResults=
+            false;
+
+
+        recognition.maxAlternatives=
+            1;
+
+
+        recognition.onresult=
+            event=>{
+
+                const result=
+                    event.results?.[0]?.[0]?.transcript;
+
+                if(result){
+
+                    $("chatInput").value=
+                        result;
+
+                    resizeInput();
+
+                    send();
+
+                }
+
+            };
+
+
+        recognition.onerror=
+            ()=>{
+                toast(
+                    "Não foi possível reconhecer a voz."
+                );
+            };
+
+
+        recognition.start();
+
+    }catch(error){
+
+        toast(
+            "A iniciar entrada de voz..."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   CONFIGURAÇÕES
+============================================================ */
+
+function loadSettings(){
+
+    const data=
+        loadJSON(
+            CONFIG.settingsKey,
+            null
+        );
+
+
+    if(data && typeof data==="object"){
+
+        state.settings={
+            ...state.settings,
+            ...data
+        };
+
+    }
+
+}
+
+
+function saveSettings(){
+
+    saveJSON(
+        CONFIG.settingsKey,
+        state.settings
+    );
+
+}
+
+
+/* ============================================================
+   MEMORY RENDER
+============================================================ */
+
+function renderMemory(){
+
+    const list=
+        $("memoryList");
+
+
+    if(!list)
+        return;
+
+
+    list.textContent="";
+
+
+    const query=
+        $("memorySearch")
+            ?.value
+            ?.trim()
+            || "";
+
+
+    const items=
+        query
+            ? searchMemory(query,100)
+            : state.memory.slice(0,100);
+
+
+    if(!items.length){
+
+        const empty=
+            document.createElement("div");
+
+        empty.className=
+            "memory-card";
+
+        empty.textContent=
+            "A memória está vazia.";
+
+        list.appendChild(empty);
+
+        return;
+    }
+
+
+    items.forEach(
+        memory=>{
+
+            const card=
+                document.createElement("div");
+
+            card.className=
+                "memory-card";
+
+
+            const type=
+                document.createElement("div");
+
+            type.className=
+                "memory-type";
+
+            type.textContent=
+                memoryTypeLabel(
+                    memory.type
+                );
+
+
+            const content=
+                document.createElement("div");
+
+            content.className=
+                "memory-content";
+
+            content.textContent=
+                memory.content;
+
+
+            const meta=
+                document.createElement("div");
+
+            meta.className=
+                "memory-meta";
+
+            meta.textContent=
+                "Confiança: " +
+                Math.round(
+                    (memory.confidence||0)*100
+                ) +
+                "% • " +
+                "acessos: " +
+                (memory.accessCount||0);
+
+
+            card.append(
+                type,
+                content,
+                meta
+            );
+
+
+            list.appendChild(card);
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   IMAGE
+============================================================ */
+
+function showImagePreview(file){
+
+    if(!file)
+        return;
+
+
+    state.selectedImage=file;
+
+
+    const reader=
+        new FileReader();
+
+
+    reader.onload=
+        event=>{
+
+            const img=
+                $("imagePreview");
+
+
+            img.src=
+                event.target.result;
+
+
+            img.style.display=
+                "block";
+
+        };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+function analyzeImage(){
+
+    if(!state.selectedImage){
+
+        toast(
+            "Seleciona uma imagem primeiro."
+        );
+
+        return;
+    }
+
+
+    $("imageResult").textContent=
+        "A solicitar análise ao sistema nativo...";
+
+
+    nativeAnalyzeImage();
+
+}
+
+
+function processOCRText(text){
+
+    const content=
+        safeText(text).trim();
+
+
+    if(!content){
+
+        $("imageResult").textContent=
+            "Não foi encontrado texto suficiente na imagem.";
+
+        return;
+    }
+
+
+    indexText(content);
+
+
+    const words=
+        tokenize(content);
+
+
+    const uniqueWords=
+        Array.from(
+            new Set(words)
+        );
+
+
+    const relations=
+        createRelations(content);
+
+
+    addMemory({
+
+        type:"knowledge",
+
+        content:
+            "Conteúdo aprendido de imagem:\n"+
+            content,
+
+        source:"image_ocr",
+
+        confidence:.78,
+
+        tags:
+            uniqueWords.slice(0,20),
+
+        relations
+
+    });
+
+
+    $("imageResult").textContent=
+        "Análise concluída.\n\n" +
+
+        "Texto identificado:\n" +
+
+        content +
+
+        "\n\nPalavras identificadas: " +
+
+        uniqueWords.length +
+
+        "\n\nConceitos relacionados:\n" +
+
+        relations.join(", ");
+
+}
+
+
+/* ============================================================
+   VÍDEO
+============================================================ */
+
+function learnVideo(){
+
+    const url=
+        $("videoUrl")
+            .value
+            .trim();
+
+
+    if(!url){
+
+        toast(
+            "Cola primeiro o link do vídeo."
+        );
+
+        return;
+    }
+
+
+    if(
+        !/^https?:\/\//i.test(url)
+    ){
+
+        toast(
+            "O endereço do vídeo não parece válido."
+        );
+
+        return;
+    }
+
+
+    $("videoResult").textContent=
+        "A solicitar ao sistema o conteúdo/transcrição disponível...";
+
+
+    sendNativeCommand(
+        "VIDEO_LEARN|" +
+        url
+    );
+
+}
+
+
+/* ============================================================
+   CALCULADORA
+============================================================ */
+
+function calcPress(value){
+
+    const display=
+        $("calcDisplay");
+
+
+    if(value==="clear"){
+
+        state.calculator="";
+
+        display.value="";
+
+        return;
+    }
+
+
+    if(value==="back"){
+
+        state.calculator=
+            state.calculator.slice(
+                0,
+                -1
+            );
+
+        display.value=
+            state.calculator;
+
+        return;
+    }
+
+
+    if(value==="="){
+
+        const result=
+            calculateExpression(
+                state.calculator
+            );
+
+
+        if(result===null){
+
+            display.value=
+                "Erro";
+
+            state.calculator="";
+
+            return;
+        }
+
+
+        state.calculator=
+            String(result);
+
+        display.value=
+            state.calculator;
+
+        return;
+    }
+
+
+    /*
+       Limite preventivo.
+    */
+
+    if(
+        state.calculator.length>=100
+    )
+        return;
+
+
+    state.calculator+=value;
+
+    display.value=
+        state.calculator;
+
+}
+
+
+/* ============================================================
+   ESTATÍSTICAS
+============================================================ */
+
+function updateStats(){
+
+    $("statMemory").textContent=
+        state.memory.length;
+
+
+    $("statWords").textContent=
+        state.vocabulary.size;
+
+
+    $("statConcepts").textContent=
+        state.concepts.size;
+
+
+    $("statConversations").textContent=
+        state.history.length;
+
+}
+
+
+/* ============================================================
+   PROTOCOLO KODULAR
+============================================================ */
+
+/*
+   O Kodular deve colocar o resultado recebido
+   no WebViewString.
+
+   Exemplos:
+
+   VOICE_RESULT|Olá Nyore
+   NETWORK|ONLINE
+   OCR_RESULT|Texto encontrado
+   IMAGE_RESULT|...
+   VIDEO_RESULT|...
+   VOICE_STATUS|ON
+*/
+
+function receiveNativeMessage(raw){
+
+    const message=
+        safeText(raw);
+
+
+    if(!message)
+        return;
+
+
+    const separator=
+        message.indexOf("|");
+
+
+    const type=
+        separator>=0
+            ? message.slice(
+                0,
+                separator
+            )
+            : message;
+
+
+    const payload=
+        separator>=0
+            ? message.slice(
+                separator+1
+            )
+            : "";
+
+
+    switch(type){
+
+        case "VOICE_RESULT":
+
+            if(payload){
+
+                $("chatInput").value=
+                    payload;
+
+                resizeInput();
+
+                send();
+
+            }
+
+            break;
+
+
+        case "NETWORK":
+
+            state.online=
+                normalize(payload)==="online";
+
+            updateNativeStatus();
+
+            break;
+
+
+        case "NATIVE_READY":
+
+            state.nativeConnected=true;
+
+            updateNativeStatus();
+
+            break;
+
+
+        case "OCR_RESULT":
+
+            processOCRText(
+                payload
+            );
+
+            break;
+
+
+        case "IMAGE_RESULT":
+
+            $("imageResult").textContent=
+                payload ||
+                "A análise da imagem terminou sem resultado.";
+
+            break;
+
+
+        case "VIDEO_RESULT":
+
+            $("videoResult").textContent=
+                payload ||
+                "O sistema não devolveu conteúdo suficiente.";
+
+            break;
+
+
+        case "VOICE_STATUS":
+
+            state.settings.voiceOutput=
+                normalize(payload)==="on";
+
+            saveSettings();
+
+            break;
+
+
+        case "ERROR":
+
+            toast(
+                payload ||
+                "Erro do sistema nativo."
+            );
+
+            break;
+
+
+        default:
+
+            console.log(
+                "NYORE native event:",
+                message
+            );
+
+    }
+
+}
+
+
+function updateNativeStatus(){
+
+    const stateEl=
+        $("nativeState");
+
+
+    if(!stateEl)
+        return;
+
+
+    if(state.nativeConnected){
+
+        stateEl.textContent=
+            state.online
+                ? "Kodular conectado • ONLINE"
+                : "Kodular conectado • OFFLINE";
+
+    }else{
+
+        stateEl.textContent=
+            "aguardando Kodular";
+
+    }
+
+}
+
+
+/*
+   API pública para o Kodular.
+*/
+
+window.NYORE={
+    
+    version:CONFIG.version,
+
+    receive:
+        receiveNativeMessage,
+
+    learn:function(text){
+
+        return learn(text);
+
+    },
+
+    speak:function(text){
+
+        nativeSpeak(text);
+
+    },
+
+    open:function(view){
+
+        openView(view);
+
+    },
+
+    analyzeImage:function(text){
+
+        processOCRText(text);
+
+    },
+
+    getMemory:function(){
+
+        return state.memory;
+
+    },
+
+    getState:function(){
+
+        return {
+
+            version:CONFIG.version,
+
+            memory:state.memory.length,
+
+            vocabulary:state.vocabulary.size,
+
+            concepts:state.concepts.size,
+
+            online:state.online,
+
+            nativeConnected:
+                state.nativeConnected
+
+        };
+
+    }
+
+};
+
+
+/* ============================================================
+   EVENTOS
+============================================================ */
+
+function bindEvents(){
+
+    /*
+       Menu
+    */
+
+    $("menuBtn")
+        .addEventListener(
+            "click",
+            openSidebar
+        );
+
+
+    $("overlay")
+        .addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+    /*
+       Navegação
+    */
+
+    $$(".nav-btn[data-view]")
+        .forEach(
+            button=>{
+
+                button.addEventListener(
+                    "click",
+                    ()=>{
+                        openView(
+                            button.dataset.view
+                        );
+                    }
+                );
+
+            }
+        );
+
+
+    /*
+       Nova conversa
+    */
+
+    $("newChatBtn")
+        .addEventListener(
+            "click",
+            ()=>{
+                
+                state.context=[];
+
+                state.conversationId=
+                    Date.now();
+
+                $("messages").textContent="";
+
+                addMessage(
+                    "Nova conversa iniciada. 🧠",
+                    "system"
+                );
+
+                openView("chat");
+
+            }
+        );
+
+
+    /*
+       Envio
+    */
+
+    $("sendBtn")
+        .addEventListener(
+            "click",
+            send
+        );
+
+
+    /*
+       Enter
+    */
+
+    $("chatInput")
+        .addEventListener(
+            "keydown",
+            event=>{
+
+                if(
+                    event.key==="Enter" &&
+                    !event.shiftKey
+                ){
+
+                    event.preventDefault();
+
+                    send();
+
+                }
+
+            }
+        );
+
+
+    $("chatInput")
+        .addEventListener(
+            "input",
+            resizeInput
+        );
+
+
+    /*
+       Voz
+    */
+
+    $("voiceBtn")
+        .addEventListener(
+            "click",
+            startVoice
+        );
+
+
+    /*
+       Academia
+    */
+
+    $$(".module[data-module]")
+        .forEach(
+            button=>{
+
+                button.addEventListener(
+                    "click",
+                    ()=>{
+                        openAcademyModule(
+                            button.dataset.module
+                        );
+                    }
+                );
+
+            }
+        );
+
+
+    $("academyBack")
+        .addEventListener(
+            "click",
+            closeAcademy
+        );
+
+
+    /*
+       Memória
+    */
+
+    $("memorySearch")
+        .addEventListener(
+            "input",
+            renderMemory
+        );
+
+
+    $("clearMemoryBtn")
+        .addEventListener(
+            "click",
+            ()=>{
+                
+                const confirmed=
+                    window.confirm(
+                        "Apagar toda a memória local da NYORE?"
+                    );
+
+
+                if(!confirmed)
+                    return;
+
+
+                state.memory=[];
+
+                state.vocabulary.clear();
+
+                state.concepts.clear();
+
+                saveMemory();
+
+                renderMemory();
+
+                updateStats();
+
+                toast(
+                    "Memória apagada."
+                );
+
+            }
+        );
+
+
+    /*
+       Imagem
+    */
+
+    $("pickImageBtn")
+        .addEventListener(
+            "click",
+            ()=>{
+                
+                /*
+                   Primeiro tenta Kodular.
+                */
+
+                nativeImageGallery();
+
+                /*
+                   E deixa fallback local.
+                */
+
+                $("imageInput").click();
+
+            }
+        );
+
+
+    $("imageInput")
+        .addEventListener(
+            "change",
+            event=>{
+
+                const file=
+                    event.target.files?.[0];
+
+                if(file)
+                    showImagePreview(file);
+
+            }
+        );
+
+
+    $("cameraBtn")
+        .addEventListener(
+            "click",
+            nativeCamera
+        );
+
+
+    $("analyzeImageBtn")
+        .addEventListener(
+            "click",
+            analyzeImage
+        );
+
+
+    /*
+       Vídeo
+    */
+
+    $("learnVideoBtn")
+        .addEventListener(
+            "click",
+            learnVideo
+        );
+
+
+    /*
+       Calculadora
+    */
+
+    $$(".calc-btn[data-calc]")
+        .forEach(
+            button=>{
+
+                button.addEventListener(
+                    "click",
+                    ()=>{
+                        calcPress(
+                            button.dataset.calc
+                        );
+                    }
+                );
+
+            }
+        );
+
+}
+
+
+/* ============================================================
+   RECUPERAÇÃO GLOBAL
+============================================================ */
+
+window.addEventListener(
+    "error",
+    event=>{
+
+        console.error(
+            "NYORE global error:",
+            event.error
+        );
+
+        toast(
+            "O núcleo encontrou um erro e continuou protegido."
+        );
+
+    }
+);
+
+
+window.addEventListener(
+    "unhandledrejection",
+    event=>{
+
+        console.error(
+            "NYORE promise error:",
+            event.reason
+        );
+
+        toast(
+            "Uma operação foi interrompida com segurança."
+        );
+
+    }
+);
+
+
+/* ============================================================
+   INICIALIZAÇÃO
+============================================================ */
+
+function initialize(){
+
+    try{
+
+        loadSettings();
+
+        loadMemory();
+
+        loadHistory();
+
+        bindEvents();
+
+        updateStats();
+
+        updateNativeStatus();
+
+        resizeInput();
+
+
+        /*
+           Avisamos o Kodular de que
+           o cérebro está pronto.
+        */
+
+        sendNativeCommand(
+            "NYORE_READY|"+CONFIG.version
+        );
+
+
+        /*
+           Estado inicial.
+        */
+
+        setTimeout(
+            ()=>{
+                sendNativeCommand(
+                    "CHECK_NETWORK"
+                );
+            },
+            250
+        );
+
+
+        console.log(
+            "NYORE V4 iniciada."
+        );
+
+
+    }catch(error){
+
+        console.error(
+            "NYORE initialization error:",
+            error
+        );
+
+        toast(
+            "NYORE iniciou em modo de recuperação."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   START
+============================================================ */
+
+if(
+    document.readyState==="loading"
+){
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initialize,
+        {once:true}
+    );
+
+}else{
+
+    initialize();
+
+}
+
+})();
+
+</script>
+
+</body>
+</html>
